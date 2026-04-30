@@ -13,7 +13,7 @@ body {
     position: relative;
 }
 
-/* Анимированный градиентный фон */
+
 .gradient-bg {
     position: fixed;
     top: 0;
@@ -31,7 +31,7 @@ body {
     100% { background-position: 0% 50%; }
 }
 
-/* Плавающие круги/многоугольники */
+
 .floating-shape {
     position: fixed;
     background: rgba(255, 100, 150, 0.15);
@@ -63,7 +63,7 @@ body {
     z-index: 2;
 }
 
-/* Шапка */
+
 .site-header {
     display: flex;
     justify-content: space-between;
@@ -105,7 +105,7 @@ body {
     color: #ff80b0;
 }
 
-/* Прогресс-бар */
+
 .progress-section {
     margin-bottom: 30px;
 }
@@ -139,7 +139,7 @@ body {
     transition: width 0.5s ease;
 }
 
-/* Многошаговая форма */
+
 .form-step {
     display: none;
     animation: fadeFlip 0.6s ease-out;
@@ -166,7 +166,7 @@ body {
     transform: translateY(0);
     opacity: 1;
 }
-/* Эффект 3D-переворота по скроллу – дополнительный класс переворота */
+
 .card-field.flip {
     animation: cardFlip 0.8s forwards;
 }
@@ -246,7 +246,7 @@ button:hover {
     color: #ffb5b5;
 }
 
-/* Адаптив */
+
 @media (max-width: 700px) {
     .container { padding: 20px; }
     .site-header { flex-direction: column; align-items: flex-start; }

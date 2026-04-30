@@ -25,7 +25,7 @@ function getDB() {
     return $pdo;
 }
 
-// Полный список языков из задания (синхронизирован с БД)
+//Полный список языков из задания 
 $allowed_languages = [
     'Pascal', 'C', 'C++', 'JavaScript', 'PHP', 'Python',
     'Java', 'Haskell', 'Clojure', 'Prolog', 'Scala', 'Go',
@@ -35,7 +35,7 @@ $allowed_languages = [
 ];
 $allowed_genders = ['male', 'female'];
 
-// GET – отображение формы
+//GET – отображение формы
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $messages = [];
     $errors = [];
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     exit();
 }
 
-// POST – обработка отправки (все поля сразу, как в классической 4 лабе)
+//POST – обработка отправки (все поля сразу, как в классической 4 лабе)
 else {
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
         die('Ошибка CSRF. Обновите страницу.');
@@ -96,28 +96,28 @@ else {
 
     $errors = false;
 
-    // ФИО
+    //ФИО
     if (empty($full_name) || !preg_match('/^[а-яА-Яa-zA-Z\s]+$/u', $full_name) || strlen($full_name) > 150) {
         setcookie('full_name_error', '1', time() + 86400);
         $errors = true;
     }
     setcookie('full_name_value', $full_name, time() + 2592000);
 
-    // Телефон
+    //Телефон
     if (empty($phone) || !preg_match('/^[\d\s\-\+\(\)]{6,12}$/', $phone)) {
         setcookie('phone_error', '1', time() + 86400);
         $errors = true;
     }
     setcookie('phone_value', $phone, time() + 2592000);
 
-    // Email
+    //Email
     if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         setcookie('email_error', '1', time() + 86400);
         $errors = true;
     }
     setcookie('email_value', $email, time() + 2592000);
 
-    // Дата рождения
+    //Дата рождения
     if (empty($birth_date)) {
         setcookie('birth_date_error', '1', time() + 86400);
         $errors = true;
@@ -130,28 +130,28 @@ else {
     }
     setcookie('birth_date_value', $birth_date, time() + 2592000);
 
-    // Пол
+    //Пол
     if (empty($gender) || !in_array($gender, $allowed_genders)) {
         setcookie('gender_error', '1', time() + 86400);
         $errors = true;
     }
     setcookie('gender_value', $gender, time() + 2592000);
 
-    // Биография
+    //Биография
     if (strlen($biography) > 10000) {
         setcookie('biography_error', '1', time() + 86400);
         $errors = true;
     }
     setcookie('biography_value', $biography, time() + 2592000);
 
-    // Чекбокс
+    //Чекбокс
     if (!$contract_accepted) {
         setcookie('contract_accepted_error', '1', time() + 86400);
         $errors = true;
     }
     setcookie('contract_accepted_value', $contract_accepted ? '1' : '0', time() + 2592000);
 
-    // Языки
+    //Языки
     if (empty($languages)) {
         setcookie('languages_error', '1', time() + 86400);
         $errors = true;

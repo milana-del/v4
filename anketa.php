@@ -146,7 +146,7 @@
 </div>
 
 <script>
-    // Многошаговая навигация
+    
     const steps = document.querySelectorAll('.form-step');
     const stepIcons = document.querySelectorAll('.step-icon');
     const progressFill = document.getElementById('progressFill');
@@ -163,9 +163,9 @@
         });
         const percent = ((currentStep + 1) / steps.length) * 100;
         progressFill.style.width = percent + '%';
-        // Показать/скрыть Prev на первом шаге
+        
         prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
-        // На последнем шаге кнопка "Далее" меняется на "Отправить" (но у нас уже есть кнопка отправки на 4-м шаге, поэтому просто скрываем nextBtn на последнем)
+        
         if (currentStep === steps.length - 1) {
             nextBtn.style.display = 'none';
         } else {
@@ -177,7 +177,7 @@
         if (currentStep < steps.length - 1) {
             currentStep++;
             updateSteps();
-            // Анимация перелистывания (добавим класс к контейнеру)
+            
             const activeStep = document.querySelector('.form-step.active-step');
             activeStep.style.animation = 'none';
             activeStep.offsetHeight; // reflow
@@ -198,13 +198,13 @@
 
     updateSteps();
 
-    // Эффект вращения карточек при скролле
+    
     const cards = document.querySelectorAll('.card-field');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                // Дополнительно добавим эффект 3D-переворота (только один раз)
+                
                 if (!entry.target.dataset.flipped) {
                     entry.target.classList.add('flip');
                     entry.target.dataset.flipped = 'true';
@@ -217,7 +217,7 @@
     }, { threshold: 0.3 });
     cards.forEach(card => observer.observe(card));
 
-    // Конфетти при успешной отправке (если есть success-message)
+    
     if (document.querySelector('.success-message')) {
         canvasConfetti({
             particleCount: 200,
