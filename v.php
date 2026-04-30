@@ -25,12 +25,78 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Сохранённые анкеты</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/x-icon" href="maini.ico">
     <link rel="stylesheet" href="style.css">
     <style>
         .back-link { margin-top: 30px; text-align: center; }
         .back-link a { background: #8a2a8a; color: white; padding: 8px 24px; border-radius: 30px; text-decoration: none; display: inline-block; }
         table td:last-child, table th:last-child { white-space: normal; }
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 20px;
+            background: rgba(30, 20, 45, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(25, 15, 35, 0.7);
+            border-radius: 20px;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #4a1a6a;
+            color: #ffccf0;
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-bottom: 2px solid #ff80b0;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #3a2a5a;
+            color: #f0e6f6;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(120, 50, 150, 0.3);
+            transition: background 0.2s;
+        }
+
+        
+        td:nth-child(7) { 
+            max-width: 250px;
+            word-break: break-word;
+        }
+        td:nth-child(8) { 
+            max-width: 300px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+
+        @media (max-width: 768px) {
+            th, td {
+                padding: 8px 6px;
+                font-size: 0.8rem;
+            }
+            td:nth-child(7), td:nth-child(8) {
+                max-width: 180px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -41,12 +107,12 @@ try {
 <div class="container">
     <div class="site-header">
         <div class="header-left">
-            <img src="avatar.jpg" alt="Profile" class="profile-photo" onerror="this.src='https://randomuser.me/api/portraits/women/1.jpg'">
+            <img src="logon.png" alt="Profile" class="profile-photo" onerror="this.src='https://randomuser.me/api/portraits/women/1.jpg'">
             <h1>Сохранённые анкеты</h1>
         </div>
         <div class="nav-links">
             <a href="index.php">Форма</a>
-            <a href="podg.html">Этапы</a>
+            
         </div>
     </div>
 
@@ -79,9 +145,7 @@ try {
         <a href="index.php">← Вернуться к форме</a>
     </div>
 
-    <div class="site-footer">
-        <p>&copy; 2026 Учебный проект</p>
-    </div>
+    
 </div>
 </body>
 </html>

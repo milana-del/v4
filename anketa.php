@@ -23,7 +23,7 @@
         </div>
         <div class="nav-links">
             <a href="index.php">Главная</a>
-            <a href="podg.html">Этапы</a>
+            
             <a href="v.php">Просмотр анкет</a>
         </div>
     </div>
@@ -142,9 +142,7 @@
         </div>
     </form>
 
-    <div class="site-footer">
-        <p>&copy; 2026 Учебный проект | Все права защищены</p>
-    </div>
+    
 </div>
 
 <script>
